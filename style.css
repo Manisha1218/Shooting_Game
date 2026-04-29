@@ -1,0 +1,210 @@
+:root {
+    --bg: #020208;
+    --fg: #e0e8ff;
+    --muted: #4a5580;
+    --accent: #00f0ff;
+    --danger: #ff2266;
+    --warning: #ffcc00;
+    --card: rgba(10, 15, 30, 0.8);
+    --border: #1a2040;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif; /* Note: Font won't load without internet link in HTML head, added fallback */
+    background: var(--bg);
+    color: var(--fg);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#gameCanvas {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* HUD Styles */
+.hud {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.hud-group {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+}
+
+.hud-label {
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+.hud-value {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+.hud-center {
+    text-align: center;
+}
+
+.wave-display {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--warning);
+    letter-spacing: 0.1em;
+}
+
+.health-bar {
+    width: 150px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.health-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--danger), #ff6688);
+    transition: width 0.3s ease;
+    border-radius: 4px;
+}
+
+/* Overlays */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 2, 8, 0.95);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.game-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(3rem, 15vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--accent), #8050ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 60px rgba(0, 240, 255, 0.3);
+    margin-bottom: 0.5rem;
+}
+
+.game-title.small {
+    font-size: clamp(2rem, 10vw, 4rem);
+}
+
+.game-subtitle {
+    font-size: 0.9rem;
+    color: var(--muted);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+}
+
+.final-stats {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.stat-line {
+    font-size: 1.1rem;
+    color: var(--fg);
+    margin: 0.5rem 0;
+}
+
+.stat-line span {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.btn {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1rem 3rem;
+    background: linear-gradient(135deg, var(--accent), #5080ff);
+    color: var(--bg);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 40px rgba(0, 240, 255, 0.5);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.controls-hint {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .hud-group { padding: 0.5rem 0.75rem; }
+    .hud-value { font-size: 1.2rem; }
+    .health-bar { width: 100px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

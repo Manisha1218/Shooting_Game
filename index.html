@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Neon Void</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD -->
+    <div class="hud">
+        <div class="hud-group">
+            <div class="hud-label">Score</div>
+            <div class="hud-value" id="scoreDisplay">0</div>
+        </div>
+
+        <div class="hud-group hud-center">
+            <div class="wave-display" id="waveDisplay">Wave 1</div>
+            <div class="health-bar">
+                <div class="health-fill" id="healthFill"></div>
+            </div>
+        </div>
+
+        <div class="hud-group">
+            <div class="hud-label">High Score</div>
+            <div class="hud-value" id="highScoreDisplay">0</div>
+        </div>
+    </div>
+
+    <div class="controls-hint" id="controlsHint">
+        Move: Mouse/Touch &nbsp;|&nbsp; Fire: Auto
+    </div>
+
+    <!-- Start Overlay -->
+    <div class="overlay" id="startOverlay">
+        <div class="game-title">NEON VOID</div>
+        <div class="game-subtitle">Arcade Shooter</div>
+        <button class="btn" id="startBtn">Start Mission</button>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div class="overlay hidden" id="gameOverOverlay">
+        <div class="game-title small">Mission Failed</div>
+        <div class="final-stats">
+            <div class="stat-line">Score: <span id="finalScore">0</span></div>
+            <div class="stat-line">Wave Reached: <span id="finalWave">1</span></div>
+            <div class="stat-line">Enemies Destroyed: <span id="finalKills">0</span></div>
+        </div>
+        <button class="btn" id="restartBtn">Retry</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
